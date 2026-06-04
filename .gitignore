@@ -1,0 +1,5 @@
+.eeg_cache_autoresearch/
+run.log
+__pycache__/
+*.pt
+*.pyc
