@@ -50,7 +50,7 @@ WARMUP_FRAC    = 0.15        # fraction of budget spent warming up
 WEIGHT_DECAY   = 0.05
 GRAD_CLIP      = 1.0
 LABEL_SMOOTH   = 0.1
-DROPOUT_P      = 0.5
+DROPOUT_P      = 0.3
 BALANCE        = "both"      # "sampler" | "classweight" | "both" | "none"
 
 # model sizing
