@@ -166,11 +166,13 @@ Always change ONE thing at a time so the keep/discard signal is clean.
 
 ## Notes specific to this run
 
-- Hardware is a Mac (MPS/CPU), data is one subject, 36 classes × 5 instances.
-  The model is small and trains many epochs within the 8-minute budget.
-- The validation set is a single held-out instance per class, so the metric is
-  noisy. Treat improvements < ~0.005 balanced-acc as possibly noise; prefer
-  changes that move both `val_balanced_acc` and `val_macro_f1`.
+- Hardware is an NVIDIA L4 GPU (CUDA); data is 9 subjects × 36 classes × 5
+  instances. The fixed split holds out instance 5 (all subjects) for validation
+  and trains on instances 1–4 (capped per class for speed, see `prepare.py`).
+- The validation set is the held-out instance per class pooled across subjects,
+  so cross-subject generalization is hard and the metric is noisy. Treat
+  improvements < ~0.005 balanced-acc as possibly noise; prefer changes that move
+  both `val_balanced_acc` and `val_macro_f1`.
 - This run is budgeted to ~2 hours total (~10 min/experiment ⇒ ~12 experiments).
   Spend the early experiments on cheap, high-leverage knobs (LR, balance,
   capacity) before expensive architectural rewrites.
