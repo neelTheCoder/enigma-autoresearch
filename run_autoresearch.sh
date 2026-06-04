@@ -1,21 +1,26 @@
 #!/usr/bin/env bash
 # Launch the autoresearch agent (Claude Code, Sonnet) on the ENIGMA EEG task.
-# Usage:  ./run_autoresearch.sh
+# Run this ON the remote GPU box (enigma-train), inside a tmux session.
 #
-# Token economy: this uses Sonnet (cheaper/faster than Opus) for the iteration
-# loop, as requested. The loop itself is defined by program.md.
-set -euo pipefail
+#   tmux new -s autoresearch
+#   cd ~/autoresearch && ./run_autoresearch.sh
+#
+# Token economy: uses Sonnet (cheaper/faster than Opus) for the iteration loop,
+# as requested. The loop itself is defined by program.md.
+set -uo pipefail
 cd "$(dirname "$0")"
 
-# Make the project virtualenv's python the default `python` for the agent's runs.
-export PATH="$(cd .. && pwd)/venv/bin:$PATH"
+# Make `claude` (installed via nvm) and system python available.
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 
-echo "python -> $(command -v python)"
-python prepare.py --check
+echo "python -> $(command -v python3)"
+echo "claude -> $(command -v claude || echo NOT-FOUND)"
+python3 prepare.py --check
 
-# Kick off Claude Code with Sonnet. --permission-mode bypassPermissions lets the
-# loop edit/run/commit without stopping to ask between every experiment.
+# Auth must already be configured (see steps below). bypassPermissions lets the
+# loop edit/run/commit without stopping to confirm between every experiment.
 exec claude \
-  --model claude-sonnet-4-5 \
+  --model sonnet \
   --permission-mode bypassPermissions \
-  "Have a look at program.md and let's kick off a new experiment. Do the setup first (run tag based on today's date), then run the loop autonomously. Keep going until I interrupt you."
+  "Read program.md and kick off a new autoresearch experiment. Do the setup first (pick a run tag from today's date), then run the experiment loop autonomously: edit train.py, commit, run 'python3 train.py > run.log 2>&1', grep the metric, log to results.tsv, keep-or-revert, repeat. Use python3 (not uv). Stop after about 2 hours of wall-clock or when I interrupt you. Keep going without asking me between experiments."
