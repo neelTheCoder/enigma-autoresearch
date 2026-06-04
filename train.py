@@ -155,9 +155,9 @@ class SGCN(nn.Module):
         z = self.temporal_conv(x)
         n_f_actual, C, T_pool = z.shape[1], z.shape[2], z.shape[3]
         z = z.permute(0, 2, 1, 3).reshape(B, C, n_f_actual * T_pool)
-        z = self.gcn1(z, self.adj)
-        z = self.dropout(z)
-        z = self.gcn2(z, self.adj)
+        z1 = self.gcn1(z, self.adj)
+        z1 = self.dropout(z1)
+        z = self.gcn2(z1, self.adj) + z1  # residual skip
         z = z.reshape(B, -1)
         return self.embed_head(z)
 
