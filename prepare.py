@@ -91,7 +91,7 @@ MAX_TRAIN_PER_CLASS = 1200
 # Per-experiment wall-clock TRAINING budget, seconds. The agent trains until this
 # elapses, then evaluates. Kept comfortably under 10 min so the whole experiment
 # (data load + train + eval) stays within the program.md 10-minute hard cap.
-TIME_BUDGET       = 420         # 7 minutes of training
+TIME_BUDGET       = 300         # 5 minutes of training (≈7 min/experiment incl. data load + eval, under the 10-min cap)
 
 DEVICE = (
     "cuda" if torch.cuda.is_available()
