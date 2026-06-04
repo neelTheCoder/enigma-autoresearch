@@ -51,7 +51,7 @@ WEIGHT_DECAY   = 0.05
 GRAD_CLIP      = 1.0
 LABEL_SMOOTH   = 0.1
 DROPOUT_P      = 0.5
-BALANCE        = "sampler"   # "sampler" | "classweight" | "both" | "none"
+BALANCE        = "both"      # "sampler" | "classweight" | "both" | "none"
 
 # model sizing
 N_FILTERS      = 32          # temporal conv filters
