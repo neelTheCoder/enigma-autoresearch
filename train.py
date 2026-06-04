@@ -45,7 +45,7 @@ np.random.seed(0)
 # ║  HYPERPARAMETERS  — the agent's primary knobs. Edit these freely.         ║
 # ╚══════════════════════════════════════════════════════════════════════════╝
 BATCH_SIZE     = 96
-MAX_LR         = 1e-3        # peak LR (warmup + cosine over the time budget)
+MAX_LR         = 3e-3        # peak LR (warmup + cosine over the time budget)
 WARMUP_FRAC    = 0.15        # fraction of budget spent warming up
 WEIGHT_DECAY   = 0.05
 GRAD_CLIP      = 1.0
